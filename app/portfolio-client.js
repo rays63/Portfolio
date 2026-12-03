@@ -83,7 +83,7 @@ function CompetencyIcon({ type }) {
   return <MdTaskAlt className={iconClass} aria-hidden="true" />;
 }
 
-export default function PortfolioClient({ content, projects = [], projectsStatus = "" }) {
+export default function PortfolioClient({ content, projects = [], sideProjects = [], projectsStatus = "" }) {
   const {
     profile,
     highlights: experienceHighlights,
@@ -467,8 +467,8 @@ export default function PortfolioClient({ content, projects = [], projectsStatus
           
           <p className="mx-auto mt-4 max-w-2xl text-slate-600">{profile.tagline}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <a href="#contact" className={primaryButton}>
-              Hire Me
+            <a href="#projects" className={primaryButton}>
+              View My Work
             </a>
             <a
               href={profile.github}
@@ -624,16 +624,49 @@ export default function PortfolioClient({ content, projects = [], projectsStatus
 
           {projectsStatus ? <div className="mb-3 text-slate-600">{projectsStatus}</div> : null}
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             {projects.map((project) => (
               <article
-                className="grid gap-3 rounded-xl border border-slate-300 bg-white p-4 shadow-[0_14px_35px_rgba(16,21,37,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(16,21,37,0.15)]"
-                key={project.url}
+                className="flex flex-col gap-3 rounded-xl border border-slate-300 bg-white p-5 shadow-[0_14px_35px_rgba(16,21,37,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(16,21,37,0.15)]"
+                key={project.name}
               >
                 <h3 className="font-semibold">{project.name}</h3>
-                <p className="text-slate-600">{project.summary}</p>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs text-slate-600">{project.language}</span>
+
+                {project.problem ? (
+                  <p className="text-sm text-slate-600">
+                    <span className="font-semibold text-slate-800">Problem. </span>
+                    {project.problem}
+                  </p>
+                ) : null}
+
+                {project.approach ? (
+                  <p className="text-sm text-slate-600">
+                    <span className="font-semibold text-slate-800">Approach. </span>
+                    {project.approach}
+                  </p>
+                ) : null}
+
+                {project.result && !project.result.startsWith("TODO") ? (
+                  <p className="text-sm text-slate-600">
+                    <span className="font-semibold text-slate-800">Result. </span>
+                    {project.result}
+                  </p>
+                ) : null}
+
+                {project.tags?.length ? (
+                  <ul className="mt-auto flex flex-wrap gap-2 pt-1">
+                    {project.tags.map((tag) => (
+                      <li
+                        className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800"
+                        key={tag}
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+
+                {project.url ? (
                   <a
                     className="font-semibold text-emerald-700 hover:text-emerald-800 hover:underline"
                     href={project.url}
@@ -642,10 +675,32 @@ export default function PortfolioClient({ content, projects = [], projectsStatus
                   >
                     View Repo
                   </a>
-                </div>
+                ) : null}
               </article>
             ))}
           </div>
+
+          {sideProjects.length ? (
+            <div className="mt-8">
+              <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-600">
+                {sections.sideProjectsTitle ?? "Side Projects"}
+              </h3>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {sideProjects.map((side) => (
+                  <a
+                    className="rounded-lg border border-slate-200 bg-white p-3 text-sm transition-colors hover:border-emerald-300"
+                    href={side.url}
+                    key={side.name}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <span className="font-semibold">{side.name}</span>
+                    <span className="block text-slate-600">{side.summary}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </section>
 
         <section id="experience" className="reveal py-11">

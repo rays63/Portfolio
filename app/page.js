@@ -86,7 +86,23 @@ const loadGitHubProjects = async () => {
 };
 
 export default async function Page() {
-  const { projects, projectsStatus } = await loadGitHubProjects();
+  // Projects are curated in app/content.json rather than pulled from GitHub.
+  //
+  // The GitHub feed rendered whatever each repo's description happened to say,
+  // which meant raw HTML ("<div align=\"center\">"), Flutter's default "A new
+  // Flutter project.", a description truncated mid-sentence, a misspelled repo
+  // name and "Mixed stack" as a language label — all on the page a recruiter
+  // judges a QA engineer by. Curated entries also let each card show the
+  // problem, the approach and the result, which a repo description cannot.
+  const projects = content.projects ?? [];
+  const sideProjects = content.sideProjects ?? [];
 
-  return <PortfolioClient content={content} projects={projects} projectsStatus={projectsStatus} />;
+  return (
+    <PortfolioClient
+      content={content}
+      projects={projects}
+      sideProjects={sideProjects}
+      projectsStatus=""
+    />
+  );
 }
