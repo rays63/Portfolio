@@ -675,7 +675,15 @@ export default function PortfolioClient({ content, projects = [], sideProjects =
                     target="_blank"
                   >
                     <span className="font-semibold">{side.name}</span>
-                    <span className="block text-slate-600">{side.summary}</span>
+                    {side.summary ? <span className="block text-slate-600">{side.summary}</span> : null}
+                    {side.language || side.updated ? (
+                      <span className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        {side.language ? (
+                          <span className="rounded-full bg-slate-100 px-2 py-0.5 font-medium">{side.language}</span>
+                        ) : null}
+                        {side.updated ? <span>Updated {side.updated}</span> : null}
+                      </span>
+                    ) : null}
                   </a>
                 ))}
               </div>

@@ -276,19 +276,34 @@
   ],
   "sideProjects": [
     {
-      "name": "MeroKhata",
-      "summary": "Personal finance tracker.",
-      "url": "https://github.com/rays63"
+      "repo": "cypress-basics",
+      "name": "Cypress Basics",
+      "summary": "Cypress suite automating a local Trello clone, used to practise the page-object and custom-command patterns I apply at work.",
+      "url": "https://github.com/rays63/cypress-basics"
     },
     {
-      "name": "Cashbook",
-      "summary": "Expense and cashflow app.",
-      "url": "https://github.com/rays63"
+      "repo": "PostmanReports",
+      "name": "Postman Reports",
+      "summary": "GitHub Actions pipeline that runs a Postman collection through Newman and publishes the test report on every push.",
+      "url": "https://github.com/rays63/PostmanReports"
     },
     {
+      "repo": "Appium-Setup-Manager",
+      "name": "Appium Setup Manager",
+      "summary": "Desktop tool that cuts the time it takes to stand up an Appium environment from scratch.",
+      "url": "https://github.com/rays63/Appium-Setup-Manager"
+    },
+    {
+      "repo": "PaisaFlow",
+      "name": "PaisaFlow",
+      "summary": "Offline cashbook and bill-splitting app for Android, built with Flutter.",
+      "url": "https://github.com/rays63/PaisaFlow"
+    },
+    {
+      "repo": "KothaBhada",
       "name": "KothaBhada",
-      "summary": "Room rental listing app.",
-      "url": "https://github.com/rays63"
+      "summary": "App for managing rental properties and calculating tenant dues.",
+      "url": "https://github.com/rays63/KothaBhada"
     }
   ]
 }

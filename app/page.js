@@ -1,5 +1,6 @@
 import PortfolioClient from "./portfolio-client";
 import content from "./content.json";
+import { fetchSideProjects } from "./github-projects";
 
 // Projects are curated in app/content.json rather than pulled from GitHub.
 //
@@ -29,9 +30,14 @@ const stripPlaceholders = (source) => ({
   )
 });
 
-export default function Page() {
+export default async function Page() {
   const { email, ...profile } = content.profile ?? {};
   const cleaned = stripPlaceholders(content);
+
+  // Live repos when GitHub answers, the curated list when it does not, so a
+  // rate limit or an outage degrades the row instead of emptying it.
+  const liveSideProjects = await fetchSideProjects(cleaned.sideProjects ?? []);
+  const sideProjects = liveSideProjects ?? cleaned.sideProjects ?? [];
 
   const clientContent = {
     ...cleaned,
@@ -42,7 +48,7 @@ export default function Page() {
     <PortfolioClient
       content={clientContent}
       projects={cleaned.projects}
-      sideProjects={cleaned.sideProjects ?? []}
+      sideProjects={sideProjects}
       projectsStatus=""
     />
   );

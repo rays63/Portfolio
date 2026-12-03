@@ -7,6 +7,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # The side-project row is built from the GitHub API, so without a rebuild it
+  # would freeze at whatever the repos looked like on the last push.
+  schedule:
+    - cron: "0 6 * * 1"
 
 concurrency:
   # A burst of content saves should end with one deploy of the latest commit,
@@ -30,6 +34,11 @@ jobs:
 
       - name: Build static export
         run: npm run build
+        env:
+          # Anonymous GitHub API calls are capped at 60/hour per IP, and that IP
+          # is shared across Actions runners. The built-in token lifts the cap to
+          # 5,000/hour, so the side-project fetch stops falling back at random.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
