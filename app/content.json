@@ -6,7 +6,7 @@
     "about": "I'm a QA Engineer at Bajra Technologies in Kathmandu. Since 2024 I've been testing mobile apps that work with physical devices: Bluetooth (BLE) field equipment, GNSS receivers and firmware updates. A lot of that work is in areas typical QA rarely covers, like device discovery, reconnection, data transfer, and what happens when the signal or permissions drop.\n\nDay to day, I write test cases from Figma designs, run regression testing every sprint, write clear bug reports in Jira, and verify fixes. I also build automation. I made an Appium framework that sends test results straight to Google Sheets, and I've built Cypress test suites for an Odoo-based web platform.\n\nI'm looking for my next role on a team that cares about shipping reliable software.",
     "location": "Kathmandu, Nepal",
     "availability": "open to remote roles",
-    "email": "raymondmhz63@gmail.com",
+    "email": "ray@maharjanraymond.com.np",
     "github": "https://github.com/rays63",
     "linkedin": "https://www.linkedin.com/in/raymz/"
   },
