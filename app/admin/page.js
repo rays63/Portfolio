@@ -25,9 +25,41 @@ const PROFILE_FIELDS = [
 
 const SECTION_FIELDS = [
   ["projectsSubtitle", "Projects subtitle"],
+  ["sideProjectsTitle", "Side projects heading"],
   ["contactIntro", "Contact intro"],
   ["cvIntro", "CV section intro"]
 ];
+
+const EMPTY_PROJECT = { name: "", problem: "", approach: "", result: "", tags: [], url: "" };
+const EMPTY_SIDE_PROJECT = { repo: "", name: "", summary: "", url: "" };
+
+// Tags are stored as an array but typed as one line. Keeping the raw text in
+// local state lets "Appium, " sit there mid-typing: parsing straight back from
+// the array would swallow the trailing comma on every keystroke.
+function TagsInput({ id, value, onChange }) {
+  const joined = value.join(", ");
+  const [draft, setDraft] = useState(joined);
+
+  useEffect(() => {
+    // Only follow the parent when the change came from elsewhere, such as Reload.
+    setDraft((current) =>
+      current.split(",").map((t) => t.trim()).filter(Boolean).join(", ") === joined ? current : joined
+    );
+  }, [joined]);
+
+  return (
+    <input
+      id={id}
+      className={field}
+      placeholder="Appium, JavaScript, Mocha"
+      value={draft}
+      onChange={(e) => {
+        setDraft(e.target.value);
+        onChange(e.target.value.split(",").map((t) => t.trim()).filter(Boolean));
+      }}
+    />
+  );
+}
 
 export default function AdminPage() {
   const [content, setContent] = useState(null);
@@ -138,7 +170,7 @@ export default function AdminPage() {
   const setList = (key, updater) =>
     setContent((prev) => {
       const next = structuredClone(prev);
-      next[key] = updater(next[key]);
+      next[key] = updater(next[key] ?? []);
       return next;
     });
 
@@ -261,6 +293,190 @@ export default function AdminPage() {
               onClick={() => setList("highlights", (l) => [...l, { metric: "", label: "" }])}
             >
               Add highlight
+            </button>
+          ) : null}
+        </section>
+
+        {/* ---------------- case studies ---------------- */}
+        <section className={card}>
+          <h2 className="mb-1 text-lg font-semibold">Case studies</h2>
+          <p className="mb-4 text-xs text-slate-500">
+            The main Projects cards. A result left starting with{" "}
+            <code className="rounded bg-slate-100 px-1">TODO</code> is dropped at build time, so an
+            unfinished draft never reaches the site. Leave the link empty for work with no public repo.
+          </p>
+          <div className="grid gap-5">
+            {(content.projects ?? []).map((project, i) => (
+              <div key={i} className="grid gap-3 rounded-xl border border-slate-200 p-4">
+                <div className="grid gap-1">
+                  <label className={label} htmlFor={`project-${i}-name`}>
+                    Title
+                  </label>
+                  <input
+                    id={`project-${i}-name`}
+                    className={field}
+                    value={project.name}
+                    onChange={(e) => setPath(["projects", i, "name"], e.target.value)}
+                  />
+                </div>
+
+                {[
+                  ["problem", "Problem", 2],
+                  ["approach", "Approach", 4],
+                  ["result", "Result", 2]
+                ].map(([key, text, rows]) => (
+                  <div key={key} className="grid gap-1">
+                    <label className={label} htmlFor={`project-${i}-${key}`}>
+                      {text}
+                    </label>
+                    <textarea
+                      id={`project-${i}-${key}`}
+                      className={field}
+                      rows={rows}
+                      value={project[key] ?? ""}
+                      onChange={(e) => setPath(["projects", i, key], e.target.value)}
+                    />
+                  </div>
+                ))}
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-1">
+                    <label className={label} htmlFor={`project-${i}-tags`}>
+                      Tags (comma separated)
+                    </label>
+                    <TagsInput
+                      id={`project-${i}-tags`}
+                      value={project.tags ?? []}
+                      onChange={(tags) => setPath(["projects", i, "tags"], tags)}
+                    />
+                  </div>
+                  <div className="grid gap-1">
+                    <label className={label} htmlFor={`project-${i}-url`}>
+                      Link (optional)
+                    </label>
+                    <input
+                      id={`project-${i}-url`}
+                      className={field}
+                      placeholder="https://github.com/..."
+                      value={project.url ?? ""}
+                      onChange={(e) => setPath(["projects", i, "url"], e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    className={ghost}
+                    disabled={i === 0}
+                    onClick={() =>
+                      setList("projects", (l) => {
+                        [l[i - 1], l[i]] = [l[i], l[i - 1]];
+                        return l;
+                      })
+                    }
+                  >
+                    Move up
+                  </button>
+                  <button
+                    type="button"
+                    className={ghost}
+                    onClick={() => setList("projects", (l) => l.filter((_, j) => j !== i))}
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+          {(content.projects ?? []).length < 12 ? (
+            <button
+              type="button"
+              className={`${ghost} mt-3`}
+              onClick={() => setList("projects", (l) => [...l, { ...EMPTY_PROJECT }])}
+            >
+              Add case study
+            </button>
+          ) : null}
+        </section>
+
+        {/* ---------------- side projects ---------------- */}
+        <section className={card}>
+          <h2 className="mb-1 text-lg font-semibold">Side projects</h2>
+          <p className="mb-4 text-xs text-slate-500">
+            The build pulls repos tagged with the{" "}
+            <code className="rounded bg-slate-100 px-1">portfolio</code> topic on GitHub. Fill in{" "}
+            <strong>Repo</strong> to override a pulled repo&apos;s name and summary without editing the
+            repo itself. These entries are also the fallback shown whenever GitHub cannot be reached.
+          </p>
+          <div className="grid gap-3">
+            {(content.sideProjects ?? []).map((side, i) => (
+              <div key={i} className="grid gap-2 rounded-xl border border-slate-200 p-4">
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="grid gap-1">
+                    <label className={label} htmlFor={`side-${i}-repo`}>
+                      Repo (matches the GitHub name)
+                    </label>
+                    <input
+                      id={`side-${i}-repo`}
+                      className={field}
+                      placeholder="cypress-basics"
+                      value={side.repo ?? ""}
+                      onChange={(e) => setPath(["sideProjects", i, "repo"], e.target.value)}
+                    />
+                  </div>
+                  <div className="grid gap-1">
+                    <label className={label} htmlFor={`side-${i}-name`}>
+                      Display name
+                    </label>
+                    <input
+                      id={`side-${i}-name`}
+                      className={field}
+                      value={side.name}
+                      onChange={(e) => setPath(["sideProjects", i, "name"], e.target.value)}
+                    />
+                  </div>
+                </div>
+                <div className="grid gap-1">
+                  <label className={label} htmlFor={`side-${i}-summary`}>
+                    Summary
+                  </label>
+                  <textarea
+                    id={`side-${i}-summary`}
+                    className={field}
+                    rows={2}
+                    value={side.summary}
+                    onChange={(e) => setPath(["sideProjects", i, "summary"], e.target.value)}
+                  />
+                </div>
+                <div className="grid gap-1">
+                  <label className={label} htmlFor={`side-${i}-url`}>
+                    Link
+                  </label>
+                  <input
+                    id={`side-${i}-url`}
+                    className={field}
+                    value={side.url}
+                    onChange={(e) => setPath(["sideProjects", i, "url"], e.target.value)}
+                  />
+                </div>
+                <button
+                  type="button"
+                  className={`${ghost} justify-self-start`}
+                  onClick={() => setList("sideProjects", (l) => l.filter((_, j) => j !== i))}
+                >
+                  Remove
+                </button>
+              </div>
+            ))}
+          </div>
+          {(content.sideProjects ?? []).length < 12 ? (
+            <button
+              type="button"
+              className={`${ghost} mt-3`}
+              onClick={() => setList("sideProjects", (l) => [...l, { ...EMPTY_SIDE_PROJECT }])}
+            >
+              Add side project
             </button>
           ) : null}
         </section>
@@ -561,7 +777,7 @@ export default function AdminPage() {
                   id={`sections-${key}`}
                   className={field}
                   rows={2}
-                  value={content.sections[key]}
+                  value={content.sections[key] ?? ""}
                   onChange={(e) => setPath(["sections", key], e.target.value)}
                 />
               </div>
