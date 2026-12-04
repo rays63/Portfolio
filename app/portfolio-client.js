@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   MdApi,
   MdAutoFixHigh,
@@ -83,7 +83,7 @@ function CompetencyIcon({ type }) {
   return <MdTaskAlt className={iconClass} aria-hidden="true" />;
 }
 
-export default function PortfolioClient({ content, projects = [], projectsStatus = "" }) {
+export default function PortfolioClient({ content, projects = [], sideProjects = [], projectsStatus = "" }) {
   const {
     profile,
     highlights: experienceHighlights,
@@ -103,7 +103,16 @@ export default function PortfolioClient({ content, projects = [], projectsStatus
   const [activeFilter, setActiveFilter] = useState("automation");
   const [contactState, setContactState] = useState("idle");
   const [contactNotice, setContactNotice] = useState("");
-  const cursorLensRef = useRef(null);
+  const [email, setEmail] = useState("");
+
+  useEffect(() => {
+    if (!profile.emailEncoded) return;
+    try {
+      setEmail(window.atob(profile.emailEncoded));
+    } catch {
+      // A malformed value should cost the link, not the page.
+    }
+  }, [profile.emailEncoded]);
 
   const filteredSkills = useMemo(() => {
     if (activeFilter === "all") return skillItems;
@@ -238,6 +247,28 @@ export default function PortfolioClient({ content, projects = [], projectsStatus
       ctx.restore();
     };
 
+    // Reduced motion still gets the backdrop, just held still: no rAF loop, no CPU cost.
+    const drawStaticFrame = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      dots.forEach((dot, i) => {
+        ctx.fillStyle = "rgba(11, 110, 79, 0.65)";
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, dot.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let j = i + 1; j < dots.length; j += 1) {
+          const other = dots[j];
+          const dx = dot.x - other.x;
+          const dy = dot.y - other.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const maxDist = 110;
+          if (dist < maxDist) {
+            drawLine(dot.x, dot.y, other.x, other.y, ((maxDist - dist) / maxDist) * 0.35);
+          }
+        }
+      });
+    };
+
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -289,7 +320,10 @@ export default function PortfolioClient({ content, projects = [], projectsStatus
       animationFrameId = window.requestAnimationFrame(animate);
     };
 
-    const onResize = () => setCanvasSize();
+    const onResize = () => {
+      setCanvasSize();
+      if (prefersReducedMotion) drawStaticFrame();
+    };
     const onMouseMove = (event) => {
       cursor.x = event.clientX;
       cursor.y = event.clientY;
@@ -300,73 +334,23 @@ export default function PortfolioClient({ content, projects = [], projectsStatus
     };
 
     setCanvasSize();
-    if (!prefersReducedMotion) animate();
+    if (prefersReducedMotion) {
+      drawStaticFrame();
+    } else {
+      animate();
+    }
 
     window.addEventListener("resize", onResize);
-    window.addEventListener("mousemove", onMouseMove);
-    window.addEventListener("mouseout", onMouseOut);
+    if (!prefersReducedMotion) {
+      window.addEventListener("mousemove", onMouseMove);
+      window.addEventListener("mouseout", onMouseOut);
+    }
 
     return () => {
       window.removeEventListener("resize", onResize);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseout", onMouseOut);
       if (animationFrameId) window.cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!cursorLensRef.current) return;
-    const finePointer = window.matchMedia("(any-pointer: fine)").matches;
-    if (!finePointer) return;
-
-    const lens = cursorLensRef.current;
-    document.body.classList.add("custom-cursor-enabled");
-    const interactiveSelector = "a, button, input, textarea, select, [role='button']";
-
-    const setNativeCursorZone = (active) => {
-      document.body.classList.toggle("cursor-native-zone", active);
-      if (active) {
-        lens.classList.remove("is-visible");
-      }
-    };
-
-    const onMouseMove = (event) => {
-      const target = event.target;
-      const overInteractive = target instanceof Element && Boolean(target.closest(interactiveSelector));
-      const isBackgroundArea =
-        target === document.body ||
-        target === document.documentElement ||
-        (target instanceof Element &&
-          Boolean(target.closest("main")) === false &&
-          Boolean(target.closest("header")) === false &&
-          Boolean(target.closest("footer")) === false);
-
-      // Keep native cursor on interactive elements; use custom modes elsewhere.
-      const useNativeCursor = overInteractive;
-      setNativeCursorZone(useNativeCursor);
-      if (!useNativeCursor) {
-        lens.classList.toggle("mode-bg", isBackgroundArea);
-        lens.classList.toggle("mode-v", !isBackgroundArea);
-        lens.classList.add("is-visible");
-        lens.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
-      }
-    };
-
-    const onMouseLeaveWindow = () => {
-      lens.classList.remove("is-visible");
-      lens.classList.remove("mode-bg");
-      lens.classList.remove("mode-v");
-      setNativeCursorZone(false);
-    };
-
-    window.addEventListener("mousemove", onMouseMove);
-    window.addEventListener("mouseleave", onMouseLeaveWindow);
-
-    return () => {
-      window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("mouseleave", onMouseLeaveWindow);
-      document.body.classList.remove("cursor-native-zone");
-      document.body.classList.remove("custom-cursor-enabled");
     };
   }, []);
 
@@ -410,7 +394,6 @@ export default function PortfolioClient({ content, projects = [], projectsStatus
   return (
     <>
       <canvas id="particles-canvas" aria-hidden="true" />
-      <div ref={cursorLensRef} className="qa-cursor-lens" aria-hidden="true" />
       <div className="bg-shape bg-shape-1" />
       <div className="bg-shape bg-shape-2" />
 
@@ -467,8 +450,8 @@ export default function PortfolioClient({ content, projects = [], projectsStatus
           
           <p className="mx-auto mt-4 max-w-2xl text-slate-600">{profile.tagline}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <a href="#contact" className={primaryButton}>
-              Hire Me
+            <a href="#projects" className={primaryButton}>
+              View My Work
             </a>
             <a
               href={profile.github}
@@ -541,9 +524,6 @@ export default function PortfolioClient({ content, projects = [], projectsStatus
                     <CompetencyIcon type={item.icon} />
                   </div>
                   <h3 className="pt-1 font-semibold">{item.title}</h3>
-                </div>
-                <div className="mt-3 h-1.5 w-full rounded-full bg-slate-200">
-                  <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-400 transition-all duration-300 group-hover:w-5/6" />
                 </div>
               </article>
             ))}
@@ -624,16 +604,49 @@ export default function PortfolioClient({ content, projects = [], projectsStatus
 
           {projectsStatus ? <div className="mb-3 text-slate-600">{projectsStatus}</div> : null}
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             {projects.map((project) => (
               <article
-                className="grid gap-3 rounded-xl border border-slate-300 bg-white p-4 shadow-[0_14px_35px_rgba(16,21,37,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(16,21,37,0.15)]"
-                key={project.url}
+                className="flex flex-col gap-3 rounded-xl border border-slate-300 bg-white p-5 shadow-[0_14px_35px_rgba(16,21,37,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(16,21,37,0.15)]"
+                key={project.name}
               >
                 <h3 className="font-semibold">{project.name}</h3>
-                <p className="text-slate-600">{project.summary}</p>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs text-slate-600">{project.language}</span>
+
+                {project.problem ? (
+                  <p className="text-sm text-slate-600">
+                    <span className="font-semibold text-slate-800">Problem. </span>
+                    {project.problem}
+                  </p>
+                ) : null}
+
+                {project.approach ? (
+                  <p className="text-sm text-slate-600">
+                    <span className="font-semibold text-slate-800">Approach. </span>
+                    {project.approach}
+                  </p>
+                ) : null}
+
+                {project.result ? (
+                  <p className="text-sm text-slate-600">
+                    <span className="font-semibold text-slate-800">Result. </span>
+                    {project.result}
+                  </p>
+                ) : null}
+
+                {project.tags?.length ? (
+                  <ul className="mt-auto flex flex-wrap gap-2 pt-1">
+                    {project.tags.map((tag) => (
+                      <li
+                        className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800"
+                        key={tag}
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+
+                {project.url ? (
                   <a
                     className="font-semibold text-emerald-700 hover:text-emerald-800 hover:underline"
                     href={project.url}
@@ -642,10 +655,40 @@ export default function PortfolioClient({ content, projects = [], projectsStatus
                   >
                     View Repo
                   </a>
-                </div>
+                ) : null}
               </article>
             ))}
           </div>
+
+          {sideProjects.length ? (
+            <div className="mt-8">
+              <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-600">
+                {sections.sideProjectsTitle ?? "Side Projects"}
+              </h3>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {sideProjects.map((side) => (
+                  <a
+                    className="rounded-lg border border-slate-200 bg-white p-3 text-sm transition-colors hover:border-emerald-300"
+                    href={side.url}
+                    key={side.name}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <span className="font-semibold">{side.name}</span>
+                    {side.summary ? <span className="block text-slate-600">{side.summary}</span> : null}
+                    {side.language || side.updated ? (
+                      <span className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        {side.language ? (
+                          <span className="rounded-full bg-slate-100 px-2 py-0.5 font-medium">{side.language}</span>
+                        ) : null}
+                        {side.updated ? <span>Updated {side.updated}</span> : null}
+                      </span>
+                    ) : null}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </section>
 
         <section id="experience" className="reveal py-11">
@@ -659,14 +702,6 @@ export default function PortfolioClient({ content, projects = [], projectsStatus
               <p className="text-sm text-slate-600">{job.period}</p>
             </div>
             <div className="p-6">
-              <div className="mb-5 grid grid-cols-1 gap-3 md:grid-cols-3">
-                {experienceHighlights.map((highlight) => (
-                  <article key={`exp-${highlight.metric}`} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-                    <p className="font-semibold text-emerald-700">{highlight.metric}</p>
-                    <p className="text-sm text-slate-600">{highlight.label}</p>
-                  </article>
-                ))}
-              </div>
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 {job.responsibilities.map((item) => (
                   <p key={item} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
@@ -709,15 +744,17 @@ export default function PortfolioClient({ content, projects = [], projectsStatus
           <div className="grid gap-5 rounded-2xl border border-slate-300 bg-white p-5 shadow-[0_14px_35px_rgba(16,21,37,0.08)] md:grid-cols-[1fr_1.2fr]">
             <div className="grid content-start gap-3">
               <p>{sections.contactIntro}</p>
-              <p className="text-sm text-slate-600">
-                Prefer email?{" "}
-                <a
-                  className="font-semibold text-emerald-700 hover:underline"
-                  href={`mailto:${profile.email}?subject=QA%20Engineer%20Opportunity`}
-                >
-                  {profile.email}
-                </a>
-              </p>
+              {email ? (
+                <p className="text-sm text-slate-600">
+                  Prefer email?{" "}
+                  <a
+                    className="font-semibold text-emerald-700 hover:underline"
+                    href={`mailto:${email}?subject=QA%20Engineer%20Opportunity`}
+                  >
+                    {email}
+                  </a>
+                </p>
+              ) : null}
               <p className="text-sm text-slate-600">
                 {profile.location} &middot; {profile.availability}
               </p>
