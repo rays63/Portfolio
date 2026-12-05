@@ -1,27 +1,54 @@
 {
   "profile": {
     "name": "Raymond Maharjan",
-    "role": "Software Quality Assurance Engineer",
-    "tagline": "I provide both automation and manual testing for web and mobile applications to ensure stable, high-quality releases.",
-    "about": "I am a Software Quality Assurance Engineer who ensures products are reliable, scalable, and release-ready. I work across manual and automated testing for web and mobile platforms, design practical test coverage, validate APIs and data flows, and collaborate closely with cross-functional teams to resolve issues early and deliver confident releases.",
+    "role": "QA Engineer · Mobile, BLE & GNSS",
+    "tagline": "I test mobile apps that connect to real hardware, covering Bluetooth pairing, GNSS data and firmware updates. I also automate the regression testing with Appium and Playwright.",
+    "about": "I'm a QA Engineer at Bajra Technologies in Kathmandu. Since 2024 I've been testing mobile apps that work with physical devices: Bluetooth (BLE) field equipment, GNSS receivers and firmware updates. A lot of that work is in areas typical QA rarely covers, like device discovery, reconnection, data transfer, and what happens when the signal or permissions drop.\n\nDay to day, I write test cases from Figma designs, run regression testing every sprint, write clear bug reports in Jira, and verify fixes. I also build automation. I made an Appium framework that sends test results straight to Google Sheets, and I've built Cypress test suites for an Odoo-based web platform.\n\nI'm looking for my next role on a team that cares about shipping reliable software.",
     "location": "Kathmandu, Nepal",
     "availability": "open to remote roles",
-    "email": "raymondmhz63@gmail.com",
+    "email": "ray@maharjanraymond.com.np",
     "github": "https://github.com/rays63",
     "linkedin": "https://www.linkedin.com/in/raymz/"
   },
   "highlights": [
-    { "metric": "80%", "label": "Faster bug debugging and detection through targeted automation" },
-    { "metric": "Web + Mobile", "label": "End-to-end quality ownership across both platforms" },
-    { "metric": "Cross-Functional", "label": "Strong collaboration with engineering and product teams" }
+    {
+      "metric": "TODO yrs",
+      "label": "Mobile + hardware QA"
+    },
+    {
+      "metric": "5 languages",
+      "label": "Localization testing (DE, ES, FR, IT, PT)"
+    },
+    {
+      "metric": "TODO+",
+      "label": "Test cases written and maintained from Figma designs"
+    }
   ],
   "competencies": [
-    { "title": "Manual & Automation Test Planning", "icon": "planning" },
-    { "title": "Bug Tracking & Test Reporting", "icon": "bugs" },
-    { "title": "Quality Assurance Best Practices", "icon": "quality" },
-    { "title": "Agile/Scrum Collaboration", "icon": "agile" },
-    { "title": "Process Optimization", "icon": "optimization" },
-    { "title": "Data Validation & Test Data Preparation", "icon": "data" }
+    {
+      "title": "Manual & Automation Test Planning",
+      "icon": "planning"
+    },
+    {
+      "title": "Bug Tracking & Test Reporting",
+      "icon": "bugs"
+    },
+    {
+      "title": "Quality Assurance Best Practices",
+      "icon": "quality"
+    },
+    {
+      "title": "Agile/Scrum Collaboration",
+      "icon": "agile"
+    },
+    {
+      "title": "Process Optimization",
+      "icon": "optimization"
+    },
+    {
+      "title": "Data Validation & Test Data Preparation",
+      "icon": "data"
+    }
   ],
   "pillars": [
     {
@@ -41,40 +68,138 @@
     }
   ],
   "skillFilters": [
-    { "key": "all", "label": "All" },
-    { "key": "automation", "label": "Automation" },
-    { "key": "api", "label": "API/Perf" },
-    { "key": "manual", "label": "Manual QA" },
-    { "key": "data", "label": "Data" },
-    { "key": "tools", "label": "Tools" }
+    {
+      "key": "all",
+      "label": "All"
+    },
+    {
+      "key": "automation",
+      "label": "Automation"
+    },
+    {
+      "key": "api",
+      "label": "API/Perf"
+    },
+    {
+      "key": "manual",
+      "label": "Manual QA"
+    },
+    {
+      "key": "data",
+      "label": "Data"
+    },
+    {
+      "key": "tools",
+      "label": "Tools"
+    }
   ],
   "skills": [
-    { "name": "Playwright", "group": "automation", "icon": "automation" },
-    { "name": "Cypress", "group": "automation", "icon": "automation" },
-    { "name": "Appium 2", "group": "automation", "icon": "mobile" },
-    { "name": "WebdriverIO", "group": "automation", "icon": "automation" },
-    { "name": "REST API Testing", "group": "api", "icon": "api" },
-    { "name": "Postman", "group": "api", "icon": "api" },
-    { "name": "JMeter", "group": "api", "icon": "performance" },
-    { "name": "JavaScript", "group": "scripting", "icon": "code" },
-    { "name": "TypeScript", "group": "scripting", "icon": "code" },
-    { "name": "Python", "group": "scripting", "icon": "code" },
-    { "name": "SQL", "group": "data", "icon": "database" },
-    { "name": "PostgreSQL", "group": "data", "icon": "database" },
-    { "name": "Oracle", "group": "data", "icon": "database" },
-    { "name": "GitHub Actions", "group": "tools", "icon": "devops" },
-    { "name": "Jenkins", "group": "tools", "icon": "devops" },
-    { "name": "Jira", "group": "tools", "icon": "collaboration" },
-    { "name": "TestRail", "group": "tools", "icon": "collaboration" },
-    { "name": "Manual Testing", "group": "manual", "icon": "manual" },
-    { "name": "Regression Testing", "group": "manual", "icon": "manual" },
-    { "name": "Mobile Testing", "group": "manual", "icon": "mobile" }
+    {
+      "name": "Playwright",
+      "group": "automation",
+      "icon": "automation"
+    },
+    {
+      "name": "Cypress",
+      "group": "automation",
+      "icon": "automation"
+    },
+    {
+      "name": "Appium 2",
+      "group": "automation",
+      "icon": "mobile"
+    },
+    {
+      "name": "WebdriverIO",
+      "group": "automation",
+      "icon": "automation"
+    },
+    {
+      "name": "REST API Testing",
+      "group": "api",
+      "icon": "api"
+    },
+    {
+      "name": "Postman",
+      "group": "api",
+      "icon": "api"
+    },
+    {
+      "name": "JMeter",
+      "group": "api",
+      "icon": "performance"
+    },
+    {
+      "name": "JavaScript",
+      "group": "scripting",
+      "icon": "code"
+    },
+    {
+      "name": "TypeScript",
+      "group": "scripting",
+      "icon": "code"
+    },
+    {
+      "name": "Python",
+      "group": "scripting",
+      "icon": "code"
+    },
+    {
+      "name": "SQL",
+      "group": "data",
+      "icon": "database"
+    },
+    {
+      "name": "PostgreSQL",
+      "group": "data",
+      "icon": "database"
+    },
+    {
+      "name": "Oracle",
+      "group": "data",
+      "icon": "database"
+    },
+    {
+      "name": "GitHub Actions",
+      "group": "tools",
+      "icon": "devops"
+    },
+    {
+      "name": "Jenkins",
+      "group": "tools",
+      "icon": "devops"
+    },
+    {
+      "name": "Jira",
+      "group": "tools",
+      "icon": "collaboration"
+    },
+    {
+      "name": "TestRail",
+      "group": "tools",
+      "icon": "collaboration"
+    },
+    {
+      "name": "Manual Testing",
+      "group": "manual",
+      "icon": "manual"
+    },
+    {
+      "name": "Regression Testing",
+      "group": "manual",
+      "icon": "manual"
+    },
+    {
+      "name": "Mobile Testing",
+      "group": "manual",
+      "icon": "mobile"
+    }
   ],
   "experience": [
     {
       "company": "Bajra Technologies",
       "location": "Kathmandu, Nepal",
-      "role": "Software Quality Assurance Engineer L1",
+      "role": "Software Quality Assurance Engineer",
       "period": "June 2024 - Present",
       "responsibilities": [
         "Designed and executed manual and automated test scenarios for functional, regression, and performance coverage.",
@@ -103,8 +228,82 @@
     }
   ],
   "sections": {
-    "projectsSubtitle": "Pulled from GitHub repositories",
+    "projectsSubtitle": "Selected QA work",
     "contactIntro": "If you'd like to discuss QA roles or collaboration, send me a message and I'll get back to you.",
-    "cvIntro": "Get my complete CV in PDF format with detailed project and testing experience."
-  }
+    "cvIntro": "Get my complete CV in PDF format with detailed project and testing experience.",
+    "sideProjectsTitle": "Side Projects"
+  },
+  "projects": [
+    {
+      "name": "Appium Automation Framework with Sheets Reporting",
+      "problem": "Updating test results in the tracking sheet by hand after every regression run was slow and error-prone.",
+      "approach": "An Appium + JavaScript (Mocha) framework with a custom reporter. Each test title carries a [TC-xxx] ID; the reporter matches each result to its test case and syncs pass/fail to Google Sheets through a service account. Reporting runs separately from the tests, so if the Sheets connection fails the run keeps going.",
+      "result": "TODO: e.g. results land in the sheet minutes after a run instead of ~X hours of manual updating",
+      "tags": [
+        "Appium",
+        "JavaScript",
+        "Mocha",
+        "Google Sheets API"
+      ],
+      "url": ""
+    },
+    {
+      "name": "QA for a BLE + GNSS Field Device App",
+      "problem": "A mobile app that pairs with Bluetooth locator devices used in the field, where failures happen out of signal and away from a desk.",
+      "approach": "Built test case libraries covering device discovery and pairing, GNSS screens, firmware transfer, QR/OCR scanning, scan history files, onboarding permissions, and localization in five languages. Run regression every sprint, log bugs with repro steps, logs and device/firmware versions, and verify fixes.",
+      "result": "TODO: e.g. N test cases, N bugs reported across N sprints",
+      "tags": [
+        "Mobile",
+        "BLE",
+        "GNSS",
+        "Firmware",
+        "Jira"
+      ],
+      "url": ""
+    },
+    {
+      "name": "Cypress Automation for an Odoo-Based Platform",
+      "problem": "An in-house business platform built on Odoo, with core user flows regressing between releases.",
+      "approach": "Built reusable Cypress components for the core user flows, so new tests were faster to write and easier to maintain.",
+      "result": "TODO: e.g. automated N key flows, or cut regression for these flows from X to Y",
+      "tags": [
+        "Cypress",
+        "JavaScript",
+        "Web"
+      ],
+      "url": ""
+    }
+  ],
+  "sideProjects": [
+    {
+      "repo": "cypress-basics",
+      "name": "Cypress Basics",
+      "summary": "Cypress suite automating a local Trello clone, used to practise the page-object and custom-command patterns I apply at work.",
+      "url": "https://github.com/rays63/cypress-basics"
+    },
+    {
+      "repo": "PostmanReports",
+      "name": "Postman Reports",
+      "summary": "GitHub Actions pipeline that runs a Postman collection through Newman and publishes the test report on every push.",
+      "url": "https://github.com/rays63/PostmanReports"
+    },
+    {
+      "repo": "Appium-Setup-Manager",
+      "name": "Appium Setup Manager",
+      "summary": "Desktop tool that cuts the time it takes to stand up an Appium environment from scratch.",
+      "url": "https://github.com/rays63/Appium-Setup-Manager"
+    },
+    {
+      "repo": "PaisaFlow",
+      "name": "PaisaFlow",
+      "summary": "Offline cashbook and bill-splitting app for Android, built with Flutter.",
+      "url": "https://github.com/rays63/PaisaFlow"
+    },
+    {
+      "repo": "KothaBhada",
+      "name": "KothaBhada",
+      "summary": "App for managing rental properties and calculating tenant dues.",
+      "url": "https://github.com/rays63/KothaBhada"
+    }
+  ]
 }

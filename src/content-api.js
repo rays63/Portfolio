@@ -92,7 +92,34 @@ const shape = {
         isStr(x?.school, 200) && isStr(x?.period, 100) && isStr(x?.program, 300) && isStr(x?.location, 200)
     ),
   sections: (v) =>
-    v && typeof v === "object" && ["projectsSubtitle", "contactIntro", "cvIntro"].every((k) => isStr(v[k], 1000))
+    v && typeof v === "object" && ["projectsSubtitle", "contactIntro", "cvIntro"].every((k) => isStr(v[k], 1000)),
+  // Curated case studies. These carry the narrative the GitHub API has no
+  // field for, and cover work projects that have no public repo at all.
+  projects: (v) =>
+    Array.isArray(v) &&
+    v.length <= 12 &&
+    v.every(
+      (x) =>
+        isStr(x?.name, 200) &&
+        isStr(x?.problem, 1200) &&
+        isStr(x?.approach, 2400) &&
+        isStr(x?.result, 1200) &&
+        isStrArray(x?.tags, 60) &&
+        isStr(x?.url, 500)
+    ),
+  // Fallback for the side-project row when GitHub cannot be reached, and the
+  // override list otherwise: an entry whose "repo" matches a fetched repo
+  // replaces that repo's name and summary.
+  sideProjects: (v) =>
+    Array.isArray(v) &&
+    v.length <= 12 &&
+    v.every(
+      (x) =>
+        isStr(x?.name, 200) &&
+        isStr(x?.summary, 600) &&
+        isStr(x?.url, 500) &&
+        (x?.repo === undefined || isStr(x.repo, 200))
+    )
 };
 
 export function validateContent(content) {

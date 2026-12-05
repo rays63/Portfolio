@@ -44,7 +44,6 @@ const personSchema = {
   jobTitle: "Software Quality Assurance Engineer",
   url: SITE_URL,
   image: `${SITE_URL}/profile.jpg`,
-  email: "mailto:raymondmhz63@gmail.com",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Kathmandu",
