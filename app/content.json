@@ -1,9 +1,9 @@
 {
   "profile": {
     "name": "Raymond Maharjan",
-    "role": "QA Engineer · Mobile, BLE & GNSS",
-    "tagline": "I test mobile apps that connect to real hardware, covering Bluetooth pairing, GNSS data and firmware updates. I also automate the regression testing with Appium and Playwright.",
-    "about": "I'm a QA Engineer at Bajra Technologies in Kathmandu. Since 2024 I've been testing mobile apps that work with physical devices: Bluetooth (BLE) field equipment, GNSS receivers and firmware updates. A lot of that work is in areas typical QA rarely covers, like device discovery, reconnection, data transfer, and what happens when the signal or permissions drop.\n\nDay to day, I write test cases from Figma designs, run regression testing every sprint, write clear bug reports in Jira, and verify fixes. I also build automation. I made an Appium framework that sends test results straight to Google Sheets, and I've built Cypress test suites for an Odoo-based web platform.\n\nI'm looking for my next role on a team that cares about shipping reliable software.",
+    "role": "QA Engineer · Mobile & Embedded Systems",
+    "tagline": "I test mobile apps that talk to embedded hardware, covering device pairing, data transfer and firmware updates. I also automate the regression testing with Appium and Playwright.",
+    "about": "I'm a QA Engineer at Bajra Technologies in Kathmandu. Since 2024 I've been testing mobile apps that connect to embedded hardware: pairing a phone with a physical device, moving data between the two, and updating the firmware the device runs. A lot of that work is in areas typical QA rarely covers, like device discovery, reconnection, data transfer, and what happens when the connection or permissions drop.\n\nDay to day, I write test cases from Figma designs, run regression testing every sprint, write clear bug reports in Jira, and verify fixes. I also build automation. I made an Appium framework that sends test results straight to Google Sheets, and I've built Cypress test suites for an Odoo-based web platform.\n\nI'm looking for my next role on a team that cares about shipping reliable software.",
     "location": "Kathmandu, Nepal",
     "availability": "open to remote roles",
     "email": "ray@maharjanraymond.com.np",
@@ -14,10 +14,6 @@
     {
       "metric": "TODO yrs",
       "label": "Mobile + hardware QA"
-    },
-    {
-      "metric": "5 languages",
-      "label": "Localization testing (DE, ES, FR, IT, PT)"
     },
     {
       "metric": "TODO+",
@@ -248,14 +244,14 @@
       "url": ""
     },
     {
-      "name": "QA for a BLE + GNSS Field Device App",
-      "problem": "A mobile app that pairs with Bluetooth locator devices used in the field, where failures happen out of signal and away from a desk.",
-      "approach": "Built test case libraries covering device discovery and pairing, GNSS screens, firmware transfer, QR/OCR scanning, scan history files, onboarding permissions, and localization in five languages. Run regression every sprint, log bugs with repro steps, logs and device/firmware versions, and verify fixes.",
+      "name": "QA for an Embedded Device Companion App",
+      "problem": "A mobile app that pairs with embedded field devices, where failures happen out in the field and away from a desk.",
+      "approach": "Built test case libraries covering device discovery and pairing, live data screens, firmware transfer, QR/OCR scanning, scan history files, and onboarding permissions. Run regression every sprint, log bugs with repro steps, logs and device/firmware versions, and verify fixes.",
       "result": "TODO: e.g. N test cases, N bugs reported across N sprints",
       "tags": [
         "Mobile",
-        "BLE",
-        "GNSS",
+        "Embedded",
+        "Hardware",
         "Firmware",
         "Jira"
       ],

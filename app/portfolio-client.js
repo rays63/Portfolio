@@ -482,21 +482,30 @@ export default function PortfolioClient({ content, projects = [], sideProjects =
         <section id="about" className="reveal py-11">
           <h2 className="mb-4 text-3xl font-semibold">About Me</h2>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-5 md:grid-rows-6">
-            <div className={`${cardSurface} bg-gradient-to-br from-white to-emerald-50/45 p-6 md:col-span-3 md:row-span-3`}>
+            {/* Unfilled metrics are stripped at build, so the stat row can come
+                back empty. The text then takes the full height rather than
+                leaving a gap in the bento grid. */}
+            <div
+              className={`${cardSurface} bg-gradient-to-br from-white to-emerald-50/45 p-6 md:col-span-3 ${
+                experienceHighlights.length ? "md:row-span-3" : "md:row-span-6"
+              }`}
+            >
               <p>{profile.about}</p>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 md:col-span-3 md:row-span-3 md:grid-cols-3">
-              {experienceHighlights.map((highlight) => (
-                <article
-                  key={highlight.metric}
-                  className="rounded-xl border border-emerald-200 bg-white/90 px-4 py-3 shadow-[0_14px_35px_rgba(16,21,37,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(16,21,37,0.15)]"
-                >
-                  <p className="text-lg font-bold text-emerald-700">{highlight.metric}</p>
-                  <p className="text-sm text-slate-600">{highlight.label}</p>
-                </article>
-              ))}
-            </div>
+            {experienceHighlights.length ? (
+              <div className="grid grid-cols-1 gap-3 md:col-span-3 md:row-span-3 md:grid-cols-3">
+                {experienceHighlights.map((highlight) => (
+                  <article
+                    key={highlight.metric}
+                    className="rounded-xl border border-emerald-200 bg-white/90 px-4 py-3 shadow-[0_14px_35px_rgba(16,21,37,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(16,21,37,0.15)]"
+                  >
+                    <p className="text-lg font-bold text-emerald-700">{highlight.metric}</p>
+                    <p className="text-sm text-slate-600">{highlight.label}</p>
+                  </article>
+                ))}
+              </div>
+            ) : null}
 
             <div className="flex items-center justify-center p-4 md:col-span-2 md:row-span-6 md:col-start-4 md:row-start-1">
               <img
